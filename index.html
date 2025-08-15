@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cek Warung App</title>
+    
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <link rel="stylesheet" href="/index.css">
+
+    <style>
+        @media print {
+          /* Saat mencetak, sembunyikan aplikasi utama dan hanya tampilkan tampilan cetak */
+          body.print-view-active .main-app-container {
+            display: none;
+          }
+          body.print-view-active .print-view-wrapper {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+          }
+          
+          /* Sembunyikan tombol dan elemen non-cetak lainnya di tampilan laporan */
+          .print-hidden {
+            display: none !important;
+          }
+
+          /* Bersihkan container laporan untuk dicetak */
+          body.print-view-active .print-content-container {
+              box-shadow: none !important;
+              ring-width: 0 !important;
+              padding: 0 !important;
+              margin: 0 !important;
+          }
+
+          /* Pastikan warna untuk angka keuangan ikut tercetak */
+          .text-green-600, .text-green-700 {
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+              color: #16a34a !important; 
+          }
+          .text-red-600, .text-red-700 {
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+              color: #dc2626 !important;
+          }
+
+          /* Tentukan tata letak halaman */
+          @page {
+            size: A4;
+            margin: 1.5cm;
+          }
+        }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
